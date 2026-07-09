@@ -11,7 +11,7 @@ This guide describes how to rebuild the full lab environment from scratch: two E
 
 ---
 
-## Part 1: Tenant A (hostile tenant) — the rogue application
+## Part 1: Tenant A (hostile tenant) - the rogue application
 
 No subscription is required in this tenant.
 
