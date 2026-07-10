@@ -38,19 +38,19 @@ The attacker authenticates directly as the Finance-Reporting-Connector service p
 
 | Stage | Technique |
 |---|---|
-| Initial Access | T1566.003 – Phishing: Spearphishing via Service |
-| Persistence | T1098.001 – Additional Cloud Credentials (Illicit Consent Grant) |
-| Discovery | T1213.002 – Data from Information Repositories: SharePoint |
-| Credential Access | T1552.001 – Unsecured Credentials: Credentials In Files |
-| Privilege Escalation | T1078.004 – Valid Accounts: Cloud Accounts |
+| Initial Access | T1566.003 - Phishing: Spearphishing via Service |
+| Persistence | T1098.001 - Additional Cloud Credentials (Illicit Consent Grant) |
+| Discovery | T1213.002 - Data from Information Repositories: SharePoint |
+| Credential Access | T1552.001 - Unsecured Credentials: Credentials In Files |
+| Privilege Escalation | T1078.004 - Valid Accounts: Cloud Accounts |
 
 ## Investigation Summary (see room for full walkthrough)
 
 The room guides learners through reconstructing this chain in reverse, starting from the highest-signal anomaly (an unexpected service principal sign-in) and working backward to root cause, across three Sentinel data sources:
 
-- `AADServicePrincipalSignInLogs` – reveals the anomalous SP authentication to Azure Resource Manager
-- `AuditLogs` – reveals both the credential (secret) creation event and, further back, the original consent grant and its approver
-- `OfficeActivity` – reveals the credentials file being accessed and downloaded via the stolen delegated token
+- `AADServicePrincipalSignInLogs` - reveals the anomalous SP authentication to Azure Resource Manager
+- `AuditLogs` - reveals both the credential (secret) creation event and, further back, the original consent grant and its approver
+- `OfficeActivity` - reveals the credentials file being accessed and downloaded via the stolen delegated token
 
 A final correlation query unions all three sources into a single timeline, and a discussion of how this pattern could be encoded as a scheduled Sentinel Analytics Rule is included.
 
